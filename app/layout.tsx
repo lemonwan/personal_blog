@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   className="h-10 w-10 rounded-full ring-2 ring-[#FAC94A]/60 shadow-sm"
                 />
               </a>
-              {/* 前 5 个 tab 紧贴左侧头像，搜索固定在最右；当前页高亮 */}
+              {/* 主导航紧贴左侧头像，搜索固定在最右；当前页高亮 */}
               <HeaderNav />
             </div>
           </div>

@@ -15,6 +15,7 @@ const LINKS: NavItem[] = [
   { href: "/java-basics/", label: "Java笔记", match: (p: string) => p.startsWith("/java-basics") || p.startsWith("/java-interview") },
   { href: "/react-notes/", label: "React笔记", match: (p: string) => p.startsWith("/react-notes") },
   { href: "/journal/", label: "日记", match: (p: string) => p.startsWith("/journal") },
+  { href: "/resume/", label: "简历", match: (p: string) => p.startsWith("/resume") },
   { href: "/about/", label: "关于我", match: (p: string) => p.startsWith("/about") },
 ];
 
@@ -63,7 +64,7 @@ export default function HeaderNav() {
 
   return (
     <nav className="flex flex-1 items-center justify-between gap-3 min-w-0">
-      {/* 前 5 个 tab：紧贴左侧头像 */}
+      {/* 主导航：紧贴左侧头像，小屏可横向滚动 */}
       <div className="flex items-center gap-3 sm:gap-6 overflow-x-auto no-scrollbar min-w-0">
         {LINKS.map((l) => renderLink(l, l.match(pathname)))}
       </div>

@@ -181,6 +181,16 @@ export default function AboutPage() {
                   <span style={{ display: "block", fontSize: "13px", color: "var(--ink-faint)" }}>1173816592@qq.com</span>
                 </span>
               </a>
+              <Link href="/resume/" className="about-cta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }} aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h6" />
+                </svg>
+                <span>
+                  <span style={{ display: "block", fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 800 }}>Resume</span>
+                  <span style={{ display: "block", fontSize: "13px", color: "var(--ink-faint)" }}>在线简历与项目经历</span>
+                </span>
+              </Link>
             </div>
           </section>
 
