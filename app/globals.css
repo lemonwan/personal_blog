@@ -222,7 +222,7 @@ body {
 .ai-llm-scope .lesson-body .station { padding: 32px 36px; margin-bottom: 32px; }
 .ai-llm-scope .lesson-body p { margin: 0 0 1.4em; line-height: 1.9; color: var(--ink); }
 .ai-llm-scope .lesson-body p + p { margin-top: 0; }
-.ai-llm-scope .lesson-body h3 { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 2.2em 0 1em; padding-left: 14px; border-left: 4px solid var(--accent); line-height: 1.5; }
+.ai-llm-scope .lesson-body h3 { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 2.2em 0 1em; padding-left: 14px; border-left: 4px solid var(--accent); line-height: 1.5; scroll-margin-top: 96px; }
 .ai-llm-scope .lesson-body ul, .ai-llm-scope .lesson-body ol { margin: 0 0 1.6em; padding-left: 1.6em; }
 .ai-llm-scope .lesson-body li { margin-bottom: 0.7em; line-height: 1.85; padding-left: 4px; }
 .ai-llm-scope .lesson-body li::marker { color: var(--accent); font-weight: 700; }
@@ -858,3 +858,422 @@ html, body { overflow-x: clip; max-width: 100%; }
   .ai-llm-scope .lesson-body .tf3d-hint { display: none; }
 }
 
+
+/* ═══════════════════════════════════════════════
+   个人日志（/journal）— 时间流 + 长文
+   沿用 ai-llm-scope 设计 token，整体走「手账」气质
+   ═══════════════════════════════════════════════ */
+
+.ai-llm-scope .jr-hero {
+  background: #F4D35E;
+  border-bottom: 3px solid #1C1C1C;
+  padding: 56px 24px 56px;
+  position: relative;
+  overflow: hidden;
+}
+/* 手账网格底纹 */
+.ai-llm-scope .jr-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(28, 28, 28, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 28, 28, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+.ai-llm-scope .jr-hero-inner { position: relative; max-width: 1280px; margin: 0 auto; }
+.ai-llm-scope .jr-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.ai-llm-scope .jr-hero .jr-kicker { color: rgba(28, 28, 28, 0.55); }
+.ai-llm-scope .jr-title {
+  font-family: "AlimamaShuHeiTi", var(--sans);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--ink);
+ }
+.ai-llm-scope .jr-title-mark {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--brand);
+  transform: rotate(-2deg);
+}
+.ai-llm-scope .jr-lede {
+  margin-top: 18px;
+  max-width: 36em;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: rgba(28, 28, 28, 0.65);
+}
+.ai-llm-scope .jr-lede strong { color: var(--ink); font-weight: 900; }
+
+.ai-llm-scope .jr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-card);
+  box-shadow: 4px 4px 0 var(--ink);
+  width: fit-content;
+  max-width: 100%;
+}
+.ai-llm-scope .jr-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 26px;
+}
+.ai-llm-scope .jr-stat + .jr-stat { border-left: 2px solid var(--ink); }
+.ai-llm-scope .jr-stat-num {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+.ai-llm-scope .jr-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+}
+.ai-llm-scope .jr-updated {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(28, 28, 28, 0.55);
+}
+
+.ai-llm-scope .jr-body {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 32px 96px;
+}
+.ai-llm-scope .jr-section + .jr-section { margin-top: 84px; }
+.ai-llm-scope .jr-section-head { margin-bottom: 32px; }
+.ai-llm-scope .jr-section-title {
+  font-family: "AlimamaShuHeiTi", var(--sans);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ── 长文卡片 ── */
+.ai-llm-scope .jr-post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+.ai-llm-scope .jr-post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 20px;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+.ai-llm-scope .jr-post-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+  background: var(--accent-wash);
+}
+.ai-llm-scope .jr-post-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-llm-scope .jr-post-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.ai-llm-scope .jr-post-date em { font-style: normal; margin-left: 8px; color: var(--ink-faint); }
+.ai-llm-scope .jr-post-mood { font-size: 22px; line-height: 1; }
+.ai-llm-scope .jr-post-title {
+  font-family: "AlimamaShuHeiTi", var(--sans);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 0;
+}
+.ai-llm-scope .jr-post-summary {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ai-llm-scope .jr-post-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px dashed var(--line);
+}
+.ai-llm-scope .jr-post-tags { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-faint); }
+.ai-llm-scope .jr-post-more { font-size: 13px; font-weight: 900; white-space: nowrap; }
+
+/* ── 时间流 ── */
+.ai-llm-scope .jr-timeline { position: relative; }
+.ai-llm-scope .jr-timeline::before {
+  content: "";
+  position: absolute;
+  left: 71px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+}
+.ai-llm-scope .jr-day { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 18px 0; position: relative; }
+.ai-llm-scope .jr-day + .jr-day { border-top: 1px dashed rgba(216, 206, 182, 0.7); }
+.ai-llm-scope .jr-day-rail { display: flex; align-items: center; gap: 10px; padding-top: 2px; }
+.ai-llm-scope .jr-day-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+.ai-llm-scope .jr-day-date {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.ai-llm-scope .jr-day-date em { font-style: normal; font-size: 11px; color: var(--ink-faint); font-weight: 700; }
+.ai-llm-scope .jr-day-week {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.ai-llm-scope .jr-day-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.ai-llm-scope .jr-entry {
+  display: flex;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: 0 10px 10px 0;
+  transition: border-left-color 0.14s ease, box-shadow 0.14s ease;
+}
+.ai-llm-scope .jr-entry:hover { border-left-color: var(--accent); box-shadow: 3px 3px 0 rgba(216, 206, 182, 0.8); }
+.ai-llm-scope .jr-entry-time {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 40px;
+  padding-top: 3px;
+  letter-spacing: 0.02em;
+}
+.ai-llm-scope .jr-entry-text { font-size: 15.5px; line-height: 1.85; color: var(--ink); min-width: 0; }
+.ai-llm-scope .jr-entry-text code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--accent);
+  background: var(--accent-wash);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.ai-llm-scope .jr-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.ai-llm-scope a.jr-entry { text-decoration: none; color: inherit; border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, #fff); }
+.ai-llm-scope a.jr-entry:hover { box-shadow: 4px 4px 0 var(--ink); transform: translate(-1px, -1px); }
+.ai-llm-scope .jr-entry-post-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+.ai-llm-scope .jr-entry-post-arrow { margin-left: 8px; color: var(--accent); font-weight: 900; }
+
+/* ── 标签墙 ── */
+.ai-llm-scope .jr-section-tags { border-top: 2px solid var(--ink); padding-top: 40px; }
+.ai-llm-scope .jr-tagline { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ai-llm-scope .jr-tagline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-card);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.ai-llm-scope .jr-tagline-item em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--brand);
+  background: var(--ink);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+/* ── 长文页：左侧列表 / 相关阅读 ── */
+.ai-llm-scope .jr-side-link {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.ai-llm-scope .jr-side-link:hover { background: var(--paper-deep); color: var(--ink); }
+.ai-llm-scope .jr-side-link[data-active] { background: var(--accent-wash); color: var(--accent); font-weight: 700; }
+.ai-llm-scope .jr-side-date { font-family: var(--mono); font-size: 11px; opacity: 0.6; }
+.ai-llm-scope .jr-side-title { min-width: 0; }
+.ai-llm-scope .jr-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.ai-llm-scope .jr-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-card);
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.14s ease;
+}
+.ai-llm-scope .jr-related-card:hover { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+.ai-llm-scope .jr-related-date { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
+.ai-llm-scope .jr-related-title { font-size: 14px; font-weight: 800; line-height: 1.5; }
+
+/* ── Markdown 正文补充（lesson-body 已覆盖大部分） ── */
+.ai-llm-scope .lesson-body h2 { font-size: 1.45rem; font-weight: 900; color: var(--ink); margin: 2.4em 0 1em; line-height: 1.4; scroll-margin-top: 96px; border-bottom: 2px solid var(--line); padding-bottom: 10px; }
+.ai-llm-scope .lesson-body h2:first-child { margin-top: 0; }
+.ai-llm-scope .lesson-body h4, .ai-llm-scope .lesson-body h5 { font-size: 1.02rem; font-weight: 800; color: var(--ink); margin: 1.8em 0 0.7em; }
+.ai-llm-scope .lesson-body blockquote {
+  margin: 1.8em 0;
+  padding: 16px 22px;
+  border-left: 4px solid var(--brand);
+  background: var(--paper-deep);
+  border-radius: 0 10px 10px 0;
+  color: var(--ink-soft);
+}
+.ai-llm-scope .lesson-body blockquote p { margin: 0 0 0.6em; }
+.ai-llm-scope .lesson-body blockquote p:last-child { margin-bottom: 0; }
+.ai-llm-scope .lesson-body hr.md-hr { border: none; border-top: 2px dashed var(--line); margin: 2.6em 0; }
+
+@media (max-width: 760px) {
+  .ai-llm-scope .jr-hero { padding: 40px 18px 44px; }
+  .ai-llm-scope .jr-stats { width: 100%; }
+  .ai-llm-scope .jr-stat { flex: 1 1 50%; padding: 12px 16px; }
+  .ai-llm-scope .jr-stat:nth-child(3) { border-left: none; border-top: 2px solid var(--ink); }
+  .ai-llm-scope .jr-stat:nth-child(4) { border-top: 2px solid var(--ink); }
+  .ai-llm-scope .jr-body { padding: 44px 18px 72px; }
+  .ai-llm-scope .jr-timeline::before { display: none; }
+  .ai-llm-scope .jr-day { grid-template-columns: 1fr; gap: 10px; padding: 16px 0; }
+  .ai-llm-scope .jr-day-rail { gap: 8px; }
+  .ai-llm-scope .jr-entry { padding: 12px 14px; flex-direction: column; gap: 4px; }
+  .ai-llm-scope .jr-entry-time { padding-top: 0; }
+  .ai-llm-scope .jr-post-grid { grid-template-columns: 1fr; }
+}
+
+/* ── 首页：个人日志入口横幅 ── */
+.journal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding: 26px 32px;
+  background: #EDE3C4;
+  border: 3px solid #1C1C1C;
+  box-shadow: 6px 6px 0 #1C1C1C;
+  color: #1C1C1C;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.journal-banner:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 #1C1C1C;
+  background: #F4D35E;
+}
+.journal-banner-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.journal-banner-kicker {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: rgba(28, 28, 28, 0.5);
+}
+.journal-banner-title {
+  font-family: "AlimamaShuHeiTi", sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.journal-banner-sub { font-size: 14px; font-weight: 600; color: rgba(28, 28, 28, 0.6); }
+.journal-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 2px solid #1C1C1C;
+  border-radius: 999px;
+  background: #1C1C1C;
+  color: #FAC94A;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .journal-banner { padding: 22px 20px; }
+  .journal-banner-cta { width: 100%; justify-content: center; }
+}

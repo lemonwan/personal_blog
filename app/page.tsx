@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { JAVA_ARTICLES, REACT_ARTICLES } from "@/lib/content";
+import { getJournalStats, formatDateCn } from "@/lib/journal";
 
 export default function Home() {
+  const journal = getJournalStats();
+
   return (
     <>
       {/* ═══ Hero：金底 + 个人定位 ═══ */}
@@ -74,6 +77,27 @@ export default function Home() {
               meta={[`${REACT_ARTICLES.length} 篇文章`, "7 卷内容", "第一章已完成"]}
             />
           </div>
+
+          {/* ═══ 个人日志 · 横幅入口 ═══ */}
+          <Link href="/journal/" className="journal-banner">
+            <div className="journal-banner-left">
+              <span className="journal-banner-kicker">JOURNAL · 个人日志</span>
+              <span className="journal-banner-title">今天在想什么？</span>
+              {journal.latestDate ? (
+                <span className="journal-banner-sub">
+                  {journal.entryCount} 条随想 · {journal.postCount} 篇长文 · 最近更新 {formatDateCn(journal.latestDate)}
+                </span>
+              ) : (
+                <span className="journal-banner-sub">每日随想、项目进度与长文日记</span>
+              )}
+            </div>
+            <span className="journal-banner-cta">
+              去看看
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </Link>
         </div>
       </section>
 

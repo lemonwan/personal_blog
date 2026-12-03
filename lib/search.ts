@@ -11,6 +11,8 @@ import {
   getGenericContent,
   decodeEntities,
 } from "./content";
+import { getJournalDays, getJournalPosts, getJournalShortPlainText } from "./journal";
+import { renderMarkdown } from "./markdown";
 
 export interface SearchDoc {
   title: string;
@@ -87,6 +89,33 @@ export function buildSearchIndex(): SearchDoc[] {
       desc: a.desc,
       tags: [...a.tags, a.level],
       body: htmlToText(getReactContent(a.slug)),
+    });
+  }
+
+  // 个人日志：短日志合并为一条时间流文档（避免几十条结果重复指向同一页），长文逐篇收录
+  const journalDays = getJournalDays();
+  const journalShort = getJournalShortPlainText();
+  if (journalShort) {
+    push({
+      title: "个人日志 · 时间流",
+      url: "/journal/",
+      section: "个人日志",
+      meta: journalDays[0] ? `最近更新 ${journalDays[0].date}` : "",
+      desc: journalDays[0]?.entries[0]?.text.slice(0, 60) ?? "",
+      tags: [],
+      body: htmlToText(journalShort),
+    });
+  }
+
+  for (const p of getJournalPosts()) {
+    push({
+      title: p.title,
+      url: `/journal/${encodeURIComponent(p.slug)}/`,
+      section: "个人日志",
+      meta: p.date,
+      desc: p.summary,
+      tags: p.tags,
+      body: htmlToText(renderMarkdown(p.body)),
     });
   }
 
