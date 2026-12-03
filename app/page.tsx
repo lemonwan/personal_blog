@@ -78,17 +78,17 @@ export default function Home() {
             />
           </div>
 
-          {/* ═══ 个人日志 · 横幅入口 ═══ */}
+          {/* ═══ 个人日记 · 横幅入口 ═══ */}
           <Link href="/journal/" className="journal-banner">
             <div className="journal-banner-left">
-              <span className="journal-banner-kicker">JOURNAL · 个人日志</span>
+              <span className="journal-banner-kicker">DIARY · 个人日记</span>
               <span className="journal-banner-title">今天在想什么？</span>
               {journal.latestDate ? (
                 <span className="journal-banner-sub">
                   {journal.entryCount} 条随想 · {journal.postCount} 篇长文 · 最近更新 {formatDateCn(journal.latestDate)}
                 </span>
               ) : (
-                <span className="journal-banner-sub">每日随想、项目进度与长文日记</span>
+                <span className="journal-banner-sub">每日随想、项目进度与长文复盘</span>
               )}
             </div>
             <span className="journal-banner-cta">

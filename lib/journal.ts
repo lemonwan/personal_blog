@@ -4,12 +4,12 @@ import { cache } from "react";
 import { decodeEntities } from "./content";
 
 /**
- * 个人日志 · 数据层
+ * 个人日记 · 数据层
  *
  * 两种形态共用 content/journal/ 目录：
- *   1. 短日志（时间流）—— content/journal/log/YYYY-MM-DD.md
+ *   1. 短日记（时间流）—— content/journal/log/YYYY-MM-DD.md
  *      一天一个文件；文件内以空行分隔的段落即为一条条目，条目首行可写 `HH:MM ` 作为时间戳。
- *   2. 长文日志 —— content/journal/posts/<slug>.md
+ *   2. 长文日记 —— content/journal/posts/<slug>.md
  *      带 frontmatter（title / date / summary / tags / mood），每篇一个页面。
  *
  * 所有读取都在构建期完成（静态导出），页面只消费这里导出的纯数据。
@@ -99,7 +99,7 @@ function validDate(s: string | undefined): s is string {
   return !!s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(parseDate(s).getTime());
 }
 
-/* ─────────────── 短日志条目 ─────────────── */
+/* ─────────────── 短日记条目 ─────────────── */
 
 export interface JournalEntry {
   /** 稳定 id：`<date>-<index>` */
@@ -165,7 +165,7 @@ export const getJournalDays = cache((): JournalDay[] => {
     .map(([date, entries]) => ({ date, weekday: weekdayOf(date), entries }));
 });
 
-/* ─────────────── 长文日志 ─────────────── */
+/* ─────────────── 长文日记 ─────────────── */
 
 export interface JournalPostMeta {
   slug: string;
@@ -267,7 +267,7 @@ export const getJournalStats = cache((): JournalStats => {
   };
 });
 
-/** 短日志纯文本（供全站搜索） */
+/** 短日记纯文本（供全站搜索） */
 export function getJournalShortPlainText(): string {
   return decodeEntities(getJournalEntries().map((e) => e.text).join(" "));
 }

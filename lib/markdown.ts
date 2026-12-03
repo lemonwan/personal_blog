@@ -1,5 +1,5 @@
 /**
- * 极简 Markdown 渲染器 —— 只为「个人日志」服务，不追求完整 CommonMark。
+ * 极简 Markdown 渲染器 —— 只为「个人日记」服务，不追求完整 CommonMark。
  *
  * 支持的语法：
  *   # ~ ####        标题（渲染为 <h2>~<h5>，h1 留给页面标题）
@@ -134,7 +134,7 @@ export function renderMarkdown(source: string): string {
     }
 
     // 标题：# → h2（h1 留给页面标题）
-    // 日志里 `##` 和 `###` 都是视觉上的一节，所以两者都分配 id 并进入右侧大纲
+    // 日记里 `##` 和 `###` 都是视觉上的一节，所以两者都分配 id 并进入右侧大纲
     const heading = line.match(/^(#{1,4})\s+(.*)$/);
     if (heading) {
       const level = Math.min(heading[1].length + 1, 5);

@@ -22,9 +22,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getJournalPost(decodeURIComponent(slug));
-  if (!post) return { title: "日志" };
+  if (!post) return { title: "日记" };
   return {
-    title: `${post.title} | 个人日志`,
+    title: `${post.title} | 个人日记`,
     description: post.summary || undefined,
   };
 }
@@ -61,7 +61,7 @@ export default async function JournalPostPage({ params }: Props) {
           <aside className="article-side">
             <div style={{ position: "sticky", top: "80px", maxHeight: "calc(100vh - 100px)", overflowY: "auto", paddingRight: "4px" }}>
               <div style={{ fontFamily: "var(--mono)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: "var(--ink-faint)", marginBottom: "16px" }}>
-                个人日志 · 长文
+                个人日记 · 长文
               </div>
 
               <div style={{
@@ -89,7 +89,7 @@ export default async function JournalPostPage({ params }: Props) {
               <div style={{ borderTop: "1px solid var(--line)", margin: "20px 0" }} />
 
               <Link href="/journal/" style={{ fontSize: "13px", color: "var(--ink-faint)", textDecoration: "none" }}>
-                ← 返回时间流
+                ← 返回日记总览
               </Link>
             </div>
           </aside>
@@ -101,7 +101,7 @@ export default async function JournalPostPage({ params }: Props) {
             <div className="lesson-breadcrumb" style={{ fontSize: "14px", color: "var(--ink-faint)", marginBottom: "28px" }}>
               <Link href="/" style={{ color: "var(--ink-faint)", textDecoration: "none" }}>首页</Link>
               {" / "}
-              <Link href="/journal/" style={{ color: "var(--ink-faint)", textDecoration: "none" }}>个人日志</Link>
+              <Link href="/journal/" style={{ color: "var(--ink-faint)", textDecoration: "none" }}>个人日记</Link>
               {" / "}{post.date}
             </div>
 
@@ -169,7 +169,7 @@ export default async function JournalPostPage({ params }: Props) {
             {/* 相关阅读 */}
             {related.length > 0 && (
               <section style={{ marginTop: "48px" }}>
-                <p className="section-kicker" style={{ marginBottom: "14px" }}>RELATED · 相关日志</p>
+                <p className="section-kicker" style={{ marginBottom: "14px" }}>RELATED · 相关日记</p>
                 <div className="jr-related">
                   {related.map((p) => (
                     <Link key={p.slug} href={`/journal/${encodeURIComponent(p.slug)}/`} className="jr-related-card">

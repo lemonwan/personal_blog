@@ -9,11 +9,11 @@ import {
 } from "@/lib/journal";
 
 export const metadata = {
-  title: "个人日志 · WAN",
+  title: "个人日记 · WAN",
   description: "每日的学习随想、项目进度与生活碎片，以及不定期的长文日记。用输出倒逼输入。",
 };
 
-/** 短日志正文最小化渲染：转义 + 保留换行 + 支持 `code` 与 **粗体** */
+/** 短日记正文最小化渲染：转义 + 保留换行 + 支持 `code` 与 **粗体** */
 function renderEntryHtml(text: string): string {
   const escaped = text
     .replace(/&/g, "&amp;")
@@ -56,7 +56,7 @@ export default function JournalPage() {
       {/* ═══ Hero ═══ */}
       <section className="jr-hero">
         <div className="jr-hero-inner">
-          <p className="jr-kicker">JOURNAL · 个人日志</p>
+          <p className="jr-kicker">DIARY · 个人日记</p>
           <h1 className="jr-title">
             写给未来的
             <span className="jr-title-mark">自己</span>
@@ -95,7 +95,7 @@ export default function JournalPage() {
 
       <div className="jr-body">
 
-        {/* ═══ 长文日志 ═══ */}
+        {/* ═══ 长文日记 ═══ */}
         {posts.length > 0 && (
           <section className="jr-section" id="posts">
             <div className="jr-section-head">
