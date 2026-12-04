@@ -768,6 +768,28 @@
   color: var(--brand);
 }
 
+/* 脱敏后的只读联系方式：不可点击，避免暴露完整号码 */
+.contactStatic {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 0;
+  border-top: 1px solid rgb(245 237 219 / 15%);
+  color: rgb(245 237 219 / 50%);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.contactStatic svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: rgb(250 201 74 / 55%);
+}
+
 @media (max-width: 1050px) {
   .heroInner {
     grid-template-columns: minmax(0, 1fr) 280px;
@@ -1085,6 +1107,15 @@
   .contactCard .sideTitle,
   .contactLink {
     color: var(--ink);
+  }
+
+  .contactStatic {
+    border-color: var(--line);
+    color: var(--ink-soft);
+  }
+
+  .contactStatic svg {
+    color: var(--accent);
   }
 
   .contactIntro {

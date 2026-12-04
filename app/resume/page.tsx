@@ -3,8 +3,8 @@ import PrintButton from "./PrintButton";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = {
-  title: "万志军 · Java 开发工程师简历",
-  description: "万志军的在线简历：12 年服务端研发经验，专注 Java 后端、金融数据终端、微服务治理与 AI 工程化。",
+  title: "万** · Java 开发工程师简历",
+  description: "万**的在线简历：近 10 年服务端研发经验，专注 Java 后端、金融数据终端、微服务治理与 AI 工程化。",
 };
 
 const METRICS = [
@@ -125,7 +125,7 @@ export default function ResumePage() {
         <div className={styles.heroInner}>
           <div>
             <p className={styles.kicker}>CURRICULUM VITAE · JAVA & AI ENGINEERING</p>
-            <h1 id="resume-title" className={styles.name}>万志军</h1>
+            <h1 id="resume-title" className={styles.name}>万**</h1>
             <p className={styles.role}>Java 后端开发 <span>/</span> AI 工程化</p>
             <p className={styles.lede}>
               近 10 年金融数据终端研发经验，专注复杂业务重构、微服务治理与高可用保障。
@@ -150,9 +150,9 @@ export default function ResumePage() {
             <p className={styles.identityLabel}>PROFILE / 2026</p>
             <div className={styles.identityMain}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/avatar.png" alt="万志军的头像" width={82} height={82} className={styles.avatar} />
+              <img src="/avatar.png" alt="个人头像" width={82} height={82} className={styles.avatar} />
               <div>
-                <p className={styles.identityName}>WAN ZHIJUN</p>
+                <p className={styles.identityName}>WAN</p>
                 <p className={styles.identityRole}>Backend Engineer<br />AI Engineering Practitioner</p>
               </div>
             </div>
@@ -288,7 +288,7 @@ export default function ResumePage() {
             <h2 id="contact-title" className={styles.sideTitle}>保持联系</h2>
             <p className={styles.contactIntro}>欢迎交流 Java 后端、系统重构与 AI 工程化相关机会。</p>
             <div className={styles.contactLinks}>
-              <a className={styles.contactLink} href="tel:15355077584"><PhoneIcon />15355077584</a>
+              <span className={styles.contactStatic}><PhoneIcon />153****7584</span>
               <a className={styles.contactLink} href="mailto:1173816592@qq.com"><MailIcon />1173816592@qq.com</a>
               <a className={styles.contactLink} href="https://github.com/lemonwan" target="_blank" rel="noopener noreferrer"><GithubIcon />github.com/lemonwan</a>
             </div>
